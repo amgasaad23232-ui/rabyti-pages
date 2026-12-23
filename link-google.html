@@ -1,0 +1,28 @@
+<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ربط Google | رابطي التجاري</title>
+<body style="font-family:sans-serif;background:#07120d;color:#fff;padding:24px;max-width:480px;margin:auto">
+<h2>ربط Google بحسابك</h2>
+<p>سجل دخولك أولاً ببريدك وكلمة مرورك، ثم سيتم ربط Google بنفس الحساب.</p>
+<input id="email" type="email" placeholder="البريد الإلكتروني" style="width:100%;padding:14px;margin:8px 0;box-sizing:border-box">
+<input id="pass" type="password" placeholder="كلمة المرور" style="width:100%;padding:14px;margin:8px 0;box-sizing:border-box">
+<button id="go" style="width:100%;padding:14px;background:#19e68c;border:0;border-radius:10px;font-size:17px">تسجيل الدخول وربط Google</button>
+<p id="msg"></p>
+<p style="opacity:.7">© 2026 أحمد عامر | رابطي التجاري. جميع الحقوق محفوظة.</p>
+<script>
+const SB="https://cqlauzpnjryaiczoktbv.supabase.co",KEY="sb_publishable_dT_5Bc1Lsl2fVxOhvcVqdg_8WFQUxJc";
+const h=new URLSearchParams(location.hash.slice(1));
+if(h.get('access_token'))msg.textContent='تم الربط بنجاح. ارجع إلى التطبيق وسجل الدخول بـ Google.';
+if(h.get('error_description'))msg.textContent='خطأ: '+h.get('error_description');
+go.onclick=async()=>{
+ msg.textContent='جارٍ تسجيل الدخول...';
+ try{
+  let r=await fetch(SB+'/auth/v1/token?grant_type=password',{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify({email:email.value.trim(),password:pass.value})});
+  let d=await r.json();if(!r.ok)throw new Error(d.msg||d.message||'بيانات الدخول غير صحيحة');
+  msg.textContent='تم الدخول. جارٍ فتح Google...';
+  r=await fetch(SB+'/auth/v1/user/identities/authorize?provider=google&redirect_to='+encodeURIComponent(location.origin+location.pathname),{headers:{apikey:KEY,Authorization:'Bearer '+d.access_token}});
+  d=await r.json();if(!r.ok)throw new Error(d.msg||d.message||d.error_description||'تعذر بدء الربط');
+  location.href=d.url;
+ }catch(e){msg.textContent='خطأ: '+e.message}
+};
+</script></body></html>
