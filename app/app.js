@@ -854,7 +854,7 @@ let productsOffset=100;
 async function loadMoreProducts(btn){
  if(btn){btn.disabled=true;btn.textContent='جارٍ التحميل...'}
  try{
-  const more=await api('/rest/v1/products?select=*&is_active=eq.true&order=created_at.desc&limit=100&offset='+productsOffset);
+  const more=await api('/rest/v1/products?select=*&visible=eq.true&order=created_at.desc&limit=100&offset='+productsOffset);
   if(!more.length){toast('لا توجد منتجات أخرى');if(btn)btn.remove();return}
   const seen=new Set(allProducts.map(p=>p.id));
   allProducts=allProducts.concat(more.filter(p=>!seen.has(p.id)));
@@ -1496,3 +1496,15 @@ new MutationObserver(addExportButton)
 
 /* Copyright (c) 2026 Ahmed Amer. Sync order handler. */
 orderProduct=function(id){return orderProductSheet(id)};
+
+/* Copyright (c) 2026 Ahmed Amer. Reliable public load. */
+async function loadPublic(){
+ let ok=0;
+ try{stores=await api('/rest/v1/stores?select=*&visible=eq.true&order=created_at.desc&limit=100');ok++}
+ catch(e){toast('خطأ المتاجر: '+e.message)}
+ try{products=allProducts=await api('/rest/v1/products?select=*&visible=eq.true&order=created_at.desc&limit=100');ok++}
+ catch(e){toast('خطأ المنتجات: '+e.message)}
+ try{renderProducts()}catch(e){toast('خطأ العرض: '+e.message)}
+ if(ok===2)console.log('PUBLIC LOAD OK',stores.length,products.length);
+}
+setTimeout(loadPublic,300);
