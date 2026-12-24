@@ -1,0 +1,56 @@
+*{box-sizing:border-box;font-family:system-ui,sans-serif}
+body{margin:0;background:#0b1512;color:#eef6f1}
+header{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;position:sticky;top:0;background:#0b1512ee;z-index:5}
+.logo{font-size:22px;font-weight:900}.logo span{color:#2ee6a8}
+main{max-width:900px;margin:auto;padding:16px}
+#hero{background:linear-gradient(135deg,#123528,#0e241b);border:1px solid #1e4d38;border-radius:20px;padding:24px}
+#hero h1{margin:0 0 8px;font-size:30px}
+.stats{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.stat{background:#0b1512;border:1px solid #1e4d38;border-radius:14px;padding:10px 16px;text-align:center}
+.stat b{display:block;font-size:22px;color:#2ee6a8}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+.card{background:#12211a;border:1px solid #1e4d38;border-radius:16px;padding:16px;margin:14px 0}
+.pcard{background:#12211a;border:1px solid #1e4d38;border-radius:16px;padding:14px}
+.price{color:#2ee6a8;font-weight:900;font-size:18px}
+button{background:#2ee6a8;color:#06231a;border:0;border-radius:12px;padding:11px 16px;font-weight:800;cursor:pointer}
+button.ghost{background:transparent;color:#2ee6a8;border:1px solid #2ee6a8}
+button.danger{background:#3a1717;color:#ff8a8a}
+input,textarea,select{width:100%;padding:12px;margin:6px 0;border-radius:12px;border:1px solid #28543f;background:#0b1512;color:#fff}
+.modal{position:fixed;inset:0;background:#000a;display:flex;align-items:flex-end;z-index:20000}
+.sheet{background:#12211a;width:100%;max-height:92vh;overflow:auto;border-radius:22px 22px 0 0;padding:20px}
+.hidden{display:none!important}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#152e23;color:#fff;padding:12px 18px;border-radius:99px;z-index:20001;max-width:90%}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+small{color:#9fc4b2}
+.pimg{width:100%;height:150px;object-fit:cover;border-radius:12px;margin-bottom:8px}
+
+/* Copyright (c) 2026 Ahmed Amer. Layout spacing fixes. */
+body{padding-bottom:200px}
+#hero{margin-top:14px}
+#hero h1{line-height:1.35}
+main{padding-bottom:30px}
+header{background:#0b1512!important;z-index:1000!important;border-bottom:1px solid #1e4d38;box-shadow:0 6px 18px #0008}
+#legalBtn,#subBtn,#linkGoogleBtn{font-size:13px!important;padding:10px 14px!important;box-shadow:0 4px 14px #0009}
+#linkGoogleBtn{bottom:142px!important}
+/* Copyright (c) 2026 Ahmed Amer. Premium design. */
+body{background:radial-gradient(900px 500px at 85% -10%,#173a6b 0,transparent 55%),radial-gradient(700px 450px at 0 15%,#3a2f10 0,transparent 45%),#071426;color:#eef4ff}
+header{background:#071426e8!important;backdrop-filter:blur(14px);border-bottom-color:#c9a22755!important}
+.logo{background:linear-gradient(90deg,#7cc7ff,#f6c453);-webkit-background-clip:text;background-clip:text;color:transparent}
+.logo span{color:#f6c453}
+#hero{background:linear-gradient(135deg,#12315e,#0b1f3d 55%,#33270c);border-color:#c9a22766;box-shadow:0 18px 40px #0009}
+#hero h1{font-size:32px}
+.stat{background:#071426aa;border-color:#f6c45344}
+.stat b{color:#f6c453}
+.card,.pcard{background:linear-gradient(160deg,#10263f,#0a1a2e);border-color:#f6c45333;box-shadow:0 10px 26px #0007}
+.pcard{transition:transform .15s}
+.pcard:active{transform:scale(.98)}
+.price{color:#f6c453}
+.pimg{height:170px;border:1px solid #ffffff14}
+button{background:linear-gradient(135deg,#f6c453,#d99a1f);color:#241a02;box-shadow:0 6px 18px #f6c45333}
+button.ghost{background:#ffffff08;color:#f6c453;border-color:#f6c45388;box-shadow:none}
+input,textarea,select{background:#0a1a2e;border-color:#7cc7ff44;color:#fff}
+input:focus,textarea:focus,select:focus{outline:2px solid #f6c45388;border-color:#f6c453}
+.sheet{background:linear-gradient(180deg,#10263f,#0a1a2e);box-shadow:0 -18px 50px #000c}
+.toast{background:#12315e;border:1px solid #f6c45366}
+small{color:#a9c3e8}
+a{color:#f6c453}
