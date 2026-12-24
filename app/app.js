@@ -308,14 +308,7 @@ async function reviewPayment(id,approve){
 }
 setTimeout(()=>{if(!$('subBtn')){const b=document.createElement('button');b.id='subBtn';b.textContent='⭐ الاشتراك';b.style.cssText='position:fixed;bottom:16px;left:16px;z-index:9998';b.onclick=showSubscription;document.body.appendChild(b)}},900);
 
-async function refreshSession(){
- if(!session||!session.refresh_token)return false;
- try{
-  const r=await fetch(window.SB_URL+'/auth/v1/token?grant_type=refresh_token',{method:'POST',headers:{apikey:window.SB_KEY,'Content-Type':'application/json'},body:JSON.stringify({refresh_token:session.refresh_token})});
-  const d=await r.json(); if(!r.ok)throw new Error(d.msg||d.message||'refresh failed');
-  session=d; localStorage.setItem('rabyti_auth',JSON.stringify(session)); return true;
- }catch(e){return false}
-}
+
 const _api=api;
 api=async function(path,opt){
  try{return await _api(path,opt)}
@@ -699,29 +692,7 @@ function recoverPasswordSheet(){
 recoverPassword=recoverPasswordSheet;
 
 /* Copyright (c) 2026 Ahmed Amer. Password recovery sheet. */
-function recoverPasswordSheet(){
- openSheet(`<h2>استعادة كلمة المرور</h2>
- <label>البريد الإلكتروني المسجل</label>
- <input id="recEmail" type="email" placeholder="example@mail.com" autocomplete="email">
- <p class="muted" id="recMsg"></p>
- <button class="btn" id="recSubmit">إرسال رابط الاستعادة</button>`);
- $('recSubmit').onclick=async()=>{
-  const email=$('recEmail').value.trim().toLowerCase();
-  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){
-   $('recMsg').textContent='اكتب بريداً إلكترونياً صحيحاً';return}
-  const btn=$('recSubmit');btn.disabled=true;btn.textContent='جارٍ الإرسال...';
-  try{
-   const r=await fetch(window.SB_URL+'/auth/v1/recover',{method:'POST',
-    headers:{apikey:window.SB_KEY,'Content-Type':'application/json'},
-    body:JSON.stringify({email})});
-   if(!r.ok){const d=await r.json();throw new Error(d.msg||d.message||'تعذر الإرسال')}
-   closeSheet();toast('تم إرسال رابط الاستعادة إلى بريدك');
-  }catch(e){
-   btn.disabled=false;btn.textContent='إرسال رابط الاستعادة';
-   $('recMsg').textContent='خطأ: '+e.message;
-  }
- };
-}
+
 recoverPassword=recoverPasswordSheet;
 
 /* Copyright (c) 2026 Ahmed Amer. Delete account sheet. */
@@ -1522,3 +1493,6 @@ function addExportButton(){
 }
 new MutationObserver(addExportButton)
  .observe(document.body,{childList:true,subtree:true});
+
+/* Copyright (c) 2026 Ahmed Amer. Sync order handler. */
+orderProduct=function(id){return orderProductSheet(id)};
