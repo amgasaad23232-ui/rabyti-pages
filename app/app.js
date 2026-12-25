@@ -234,6 +234,7 @@ async function saveStore(){
     const body={name:$('eName').value.trim(),
       whatsapp:$('eWa').value.trim(),bio:$('eBio').value.trim(),delivery_fee:Number(($('eDelivery')||{}).value)||0,is_open:($('eOpen')?$('eOpen').value==='true':true),tiktok_url:($('eTiktok')?$('eTiktok').value.trim()||null:null),telegram_url:($('eTelegram')?$('eTelegram').value.trim()||null:null),instagram_url:($('eInstagram')?$('eInstagram').value.trim()||null:null),youtube_url:($('eYoutube')?$('eYoutube').value.trim()||null:null),snapchat_url:($('eSnapchat')?$('eSnapchat').value.trim()||null:null)};
     if(logo)body.logo_url=logo;
+['eTiktok:tiktok_url','eTelegram:telegram_url','eInstagram:instagram_url','eYoutube:youtube_url','eSnapchat:snapchat_url'].forEach(x=>{const a=x.split(':'),el=$(a[0]);if(el)body[a[1]]=el.value.trim()});
     await api('/rest/v1/stores?id=eq.'+myStore.id,{method:'PATCH',
       headers:{'Prefer':'return=minimal'},body:JSON.stringify(body)});
     closeSheet();toast('تم حفظ التعديلات');
