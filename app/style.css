@@ -56,3 +56,4 @@ small{color:#a9c3e8}
 a{color:#f6c453}
 #subBtn,#legalBtn,#linkGoogleBtn{position:static!important;margin:6px}
 #subBtn,#legalBtn,#linkGoogleBtn{background:rgba(212,175,55,.42)!important;opacity:.72!important;backdrop
+#sheet{max-height:92vh!important;overflow-y:auto!important;-webkit-overflow-scrolling:touch}
