@@ -1523,3 +1523,16 @@ function tidyFloatingButtons(){
  });
 }
 setInterval(tidyFloatingButtons,800);
+
+/* Copyright (c) 2026 Ahmed Amer. Tidy auth buttons. */
+function tidyAuthButtons(){
+ const box=$('footerButtons');if(!box)return;
+ document.querySelectorAll('button').forEach(b=>{
+  if(b.parentNode===box)return;
+  if(b.textContent.includes('نسيت كلمة المرور')||
+     b.textContent.includes('Google')){
+   b.style.position='static';box.prepend(b);
+  }
+ });
+}
+setInterval(tidyAuthButtons,800);
