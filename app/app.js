@@ -1508,3 +1508,18 @@ async function loadPublic(){
  if(ok===2)console.log('PUBLIC LOAD OK',stores.length,products.length);
 }
 setTimeout(loadPublic,300);
+
+/* Copyright (c) 2026 Ahmed Amer. Tidy floating buttons. */
+function tidyFloatingButtons(){
+ let box=$('footerButtons');
+ if(!box){
+  box=document.createElement('div');box.id='footerButtons';
+  box.style.cssText='display:flex;gap:10px;flex-wrap:wrap;justify-content:center;padding:18px 12px 90px';
+  (document.querySelector('footer')||document.body).appendChild(box);
+ }
+ ['subBtn','legalBtn','linkGoogleBtn'].forEach(id=>{
+  const b=$(id);
+  if(b&&b.parentNode!==box){b.style.position='static';box.appendChild(b)}
+ });
+}
+setInterval(tidyFloatingButtons,800);
