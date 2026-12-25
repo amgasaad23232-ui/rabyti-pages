@@ -1536,3 +1536,17 @@ function tidyAuthButtons(){
  });
 }
 setInterval(tidyAuthButtons,800);
+
+/* Copyright (c) 2026 Ahmed Amer. Final button placement. */
+setInterval(()=>{
+ ['subBtn','legalBtn','linkGoogleBtn'].forEach(id=>{
+  const b=$(id);if(!b)return;
+  b.style.setProperty('position','static','important');
+  b.style.setProperty('bottom','auto','important');
+  b.style.setProperty('top','auto','important');
+  b.style.setProperty('left','auto','important');
+  b.style.setProperty('right','auto','important');
+  const box=$('footerButtons');
+  if(box&&b.parentNode!==box)box.appendChild(b);
+ });
+},250);
