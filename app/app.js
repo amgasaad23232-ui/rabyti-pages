@@ -38,7 +38,7 @@ function showStore(id){
   const ps=products.filter(p=>p.store_id===id);
   openSheet(`<h2>${esc(s.name)}</h2><p>${esc(s.bio||'')}</p>
   <p>واتساب: <b dir="ltr">${esc(s.whatsapp||'')}</b></p>
-  <div class="grid">${ps.length?ps.map(productCard).join(''):'<small>لا منتجات بعد</small>'}</div>
+  ${storeSocialLinks(s)}<div class="grid">${ps.length?ps.map(productCard).join(''):'<small>لا منتجات بعد</small>'}</div>
   <div class="row"><button class="ghost" onclick="closeSheet()">إغلاق</button></div>`);
 }
 function authSheet(){
