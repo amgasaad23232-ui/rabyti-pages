@@ -1550,3 +1550,25 @@ setInterval(()=>{
   if(box&&b.parentNode!==box)box.appendChild(b);
  });
 },250);
+
+/* Copyright (c) 2026 Ahmed Amer. Transparent floating buttons. */
+setInterval(()=>{
+ const pos={subBtn:['left','16px','16px'],legalBtn:['right','16px','16px'],linkGoogleBtn:['left','16px','76px']};
+ Object.keys(pos).forEach(id=>{
+  const b=$(id);if(!b)return;
+  if(b.parentNode!==document.body)document.body.appendChild(b);
+  b.style.setProperty('position','fixed','important');
+  b.style.setProperty(pos[id][0],pos[id][1],'important');
+  b.style.setProperty(pos[id][0]==='left'?'right':'left','auto','important');
+  b.style.setProperty('bottom',pos[id][2],'important');
+  b.style.setProperty('top','auto','important');
+  b.style.setProperty('z-index','999','important');
+  b.style.setProperty('background','rgba(212,175,55,.42)','important');
+  b.style.setProperty('color','#071527','important');
+  b.style.setProperty('opacity','.72','important');
+  b.style.setProperty('backdrop-filter','blur(4px)','important');
+  b.style.setProperty('padding','8px 12px','important');
+  b.style.setProperty('font-size','13px','important');
+  b.style.setProperty('border','1px solid rgba(255,215,120,.8)','important');
+ });
+},250);
