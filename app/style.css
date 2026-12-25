@@ -54,3 +54,4 @@ input:focus,textarea:focus,select:focus{outline:2px solid #f6c45388;border-color
 .toast{background:#12315e;border:1px solid #f6c45366}
 small{color:#a9c3e8}
 a{color:#f6c453}
+#subBtn,#legalBtn,#linkGoogleBtn{position:static!important;margin:6px}
