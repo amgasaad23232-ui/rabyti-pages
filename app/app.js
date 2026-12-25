@@ -224,7 +224,11 @@ function editStore(){
   <input id="eWa" value="${esc(myStore.whatsapp||'')}">
   <textarea id="eBio">${esc(myStore.bio||'')}</textarea>
   <label>شعار المتجر<input id="eLogo" type="file" accept="image/*"></label>
-  <div class="row"><button onclick="saveStore()">حفظ التعديلات</button>
+  <label>تيك توك</label><input id="eTiktok" value="${esc(myStore.tiktok_url||'')}" placeholder="رابط تيك توك">
+<label>تلجرام</label><input id="eTelegram" value="${esc(myStore.telegram_url||'')}" placeholder="رابط تلجرام">
+<label>انستاجرام</label><input id="eInstagram" value="${esc(myStore.instagram_url||'')}" placeholder="رابط انستاجرام">
+<label>يوتيوب</label><input id="eYoutube" value="${esc(myStore.youtube_url||'')}" placeholder="رابط يوتيوب">
+<label>سناب شات</label><input id="eSnapchat" value="${esc(myStore.snapchat_url||'')}" placeholder="رابط سناب شات"><div class="row"><button onclick="saveStore()">حفظ التعديلات</button>
   <button class="ghost" onclick="closeSheet()">إلغاء</button></div>`);
 }
 async function saveStore(){
