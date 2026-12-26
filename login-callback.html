@@ -1,9 +1,11 @@
 <!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>رابطي التجاري</title></head>
 <body style="font-family:sans-serif;text-align:center;padding:40px;background:#071527;color:#fff">
-<h2>جارٍ الرجوع إلى تطبيق رابطي...</h2>
+<h2 id="msg">جارٍ الرجوع إلى تطبيق رابطي...</h2>
 <p><a id="go" href="#" style="color:#d4af37;font-size:20px">اضغط هنا إن لم ترجع تلقائياً</a></p>
 <script>
-var target='com.ahmedamer.rabyti://login-callback'+location.search+location.hash;
+var q=location.search+location.hash;
+if(q.indexOf('identity_already_exists')>-1)document.getElementById('msg').textContent='حساب Google مربوط من قبل ✅ جارٍ الرجوع...';
+var target='com.ahmedamer.rabyti://login-callback'+q;
 document.getElementById('go').href=target;
-location.href=target;
+setTimeout(function(){location.href=target},1200);
 </script></body></html>
